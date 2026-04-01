@@ -1,0 +1,243 @@
+{
+  "title": "校园告白",
+  "art_style": "game CG style, 恋与制作人风格, photorealistic anime rendering, golden hour lighting, soft bokeh background, high quality illustration, cel shading with smooth gradients, romantic atmosphere",
+  "art_style_prefix": "game CG style, 恋与制作人风格, photorealistic anime rendering, golden hour lighting, soft bokeh background, high quality, smooth animation, cinematic composition",
+  "characters": {
+    "李然": {
+      "appearance": "handsome male high school student, black short hair, clean neat appearance, school uniform (white shirt, dark pants), slightly tall and slim build, gentle but confident eyes",
+      "clothing": "校服白色衬衫，黑色长裤，外套搭在肩上",
+      "expression_tags": [
+        "坚定",
+        "紧张",
+        "温柔",
+        "微笑"
+      ],
+      "image_prompt_base": "young handsome male anime character, black short hair, wearing white school shirt and dark pants, school uniform, standing, golden hour backlighting, game CG style, photorealistic anime, high quality"
+    },
+    "苏晴": {
+      "appearance": "beautiful female high school student, long flowing hair, delicate features, school uniform (white blouse, gray skirt), graceful figure, tsundere expression range",
+      "clothing": "校服白色衬衫，灰色百褶裙，黑色玛丽珍鞋",
+      "expression_tags": [
+        "惊讶",
+        "害羞",
+        "傲娇",
+        "脸红"
+      ],
+      "image_prompt_base": "beautiful female anime character, long flowing hair, wearing white school blouse and gray pleated skirt, standing, golden hour backlighting, game CG style, photorealistic anime, high quality"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "S01_01",
+      "duration": 4,
+      "scene": 1,
+      "description_cn": "夏末黄昏的空旷操场全景，夕阳斜照，红色跑道反射金光，篮球架投下长影",
+      "image_prompt": "empty school playground at golden hour, orange sunset light casting long shadows, red running track glowing golden, basketball hoop in background, wide cinematic view, game CG style, anime background art, photorealistic rendering",
+      "video_prompt": "static shot, establishing scene, empty playground, golden hour atmosphere",
+      "characters": [],
+      "dialogue": "音效：蝉鸣，微风",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_01.png"
+    },
+    {
+      "shot_id": "S01_02",
+      "duration": 3,
+      "scene": 1,
+      "description_cn": "李然独自站在跑道边，手握米白色信封，校服外套搭在肩上，额角有汗珠",
+      "image_prompt": "game CG style, 恋与制作人风格 — young handsome male student standing by school track, holding cream-colored envelope, school uniform jacket draped over shoulder, forehead with sweat beads, golden backlighting, romantic atmosphere, anime photorealistic, high quality, smooth gradient shading",
+      "video_prompt": "static shot, male character standing, holding envelope, nervous subtle body movement",
+      "characters": [
+        "李然"
+      ],
+      "dialogue": null,
+      "reference_image": "output/campus-confession/storyboard/frames/S01_02.png"
+    },
+    {
+      "shot_id": "S01_03",
+      "duration": 3,
+      "scene": 1,
+      "description_cn": "李然低头看信封，深吸一口气，表情紧张又坚定，橙金色光线打在侧脸",
+      "image_prompt": "game CG style — close up male face in profile, looking down at envelope in hand, taking deep breath, nervous but determined expression, golden hour side lighting, soft skin rendering, anime photorealistic, romantic mood",
+      "video_prompt": "slow push in, male face, breathing animation, emotional tension building",
+      "characters": [
+        "李然"
+      ],
+      "dialogue": "内心音：三年了……这次一定要说出口。",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_03.png"
+    },
+    {
+      "shot_id": "S01_04",
+      "duration": 4,
+      "scene": 1,
+      "description_cn": "苏晴抱着书本从教学楼方向走来，夕阳逆光形成美丽剪影，裙摆被微风轻轻吹起",
+      "image_prompt": "game CG style — beautiful female anime character walking towards camera from school building, backlit by golden sunset creating ethereal silhouette effect, holding books in arms, school uniform (white blouse, gray skirt), skirt blown gently by breeze, hair flowing in wind, cinematic tracking shot, romantic atmosphere, anime photorealistic, masterpiece",
+      "video_prompt": "tracking shot following female character walking forward, skirt and hair moving in breeze, golden backlight",
+      "characters": [
+        "苏晴"
+      ],
+      "dialogue": null,
+      "reference_image": "output/campus-confession/storyboard/frames/S01_04.png"
+    },
+    {
+      "shot_id": "S01_05",
+      "duration": 3,
+      "scene": 2,
+      "description_cn": "两人在单杠旁面对面站着，相距两米，斜阳从侧面打在两人脸上，光影分明",
+      "image_prompt": "game CG style — two anime characters standing face to face beside metal parallel bars at school, two meters apart, golden afternoon side lighting creating dramatic shadows, romantic tension in air, cinematic medium shot, school playground background, anime photorealistic, high quality",
+      "video_prompt": "static shot, two characters facing each other, subtle atmospheric movement",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": "苏晴：你怎么还在这儿？",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_05.png"
+    },
+    {
+      "shot_id": "S01_06",
+      "duration": 3,
+      "scene": 2,
+      "description_cn": "李然的手微微颤抖举起信封，目光坚定地直视苏晴",
+      "image_prompt": "game CG style — close up of male anime hand holding cream-colored envelope, slightly trembling, extended forward, determined gaze, golden hour lighting on skin, romantic confession mood, anime photorealistic, sharp focus on envelope and eyes",
+      "video_prompt": "static shot, close up on hand extending envelope, trembling slightly, determined mood",
+      "characters": [
+        "李然"
+      ],
+      "dialogue": null,
+      "reference_image": "output/campus-confession/storyboard/frames/S01_06.png"
+    },
+    {
+      "shot_id": "S01_07",
+      "duration": 3,
+      "scene": 2,
+      "description_cn": "苏晴愣住特写，眼睛睁大，手中的书差点滑落，耳根迅速染红",
+      "image_prompt": "game CG style — extreme close up female anime face, eyes wide with shock, ears turning red, blush spreading across cheeks, books nearly slipping from hands, stunned tsundere expression, golden hour warm lighting, romantic comedy mood, anime photorealistic",
+      "video_prompt": "static shot, female face shocked expression, subtle blush animation spreading on cheeks",
+      "characters": [
+        "苏晴"
+      ],
+      "dialogue": null,
+      "reference_image": "output/campus-confession/storyboard/frames/S01_07.png"
+    },
+    {
+      "shot_id": "S01_08",
+      "duration": 3,
+      "scene": 2,
+      "description_cn": "苏晴别过脸，声音变高明显逞强，脖颈泛红，手指紧紧攥着书",
+      "image_prompt": "game CG style — medium close up female anime character turning face away, voice raised in obvious bravado, neck blushing red, fingers gripping books tightly, tsundere denial expression, golden hour side lighting, romantic comedy mood, anime photorealistic",
+      "video_prompt": "static shot, female turning away, voice trembling in forced anger",
+      "characters": [
+        "苏晴"
+      ],
+      "dialogue": "苏晴：哈？你在说什么胡话！谁、谁要你喜欢啊！",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_08.png"
+    },
+    {
+      "shot_id": "S01_09",
+      "duration": 2,
+      "scene": 2,
+      "description_cn": "李然向前迈出一步，苏晴下意识后退半步，背抵上单杠柱子",
+      "image_prompt": "game CG style — medium shot male character stepping forward confidently, female character stepping back instinctively until back hits bar, dramatic romantic tension, bodies close together now, golden hour lighting from side, cinematic composition, anime photorealistic",
+      "video_prompt": "push in, male stepping forward, female stepping back until hitting bar, dramatic tension increase",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": "李然：那你要怎么才信？",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_09.png"
+    },
+    {
+      "shot_id": "S01_10",
+      "duration": 3,
+      "scene": 3,
+      "description_cn": "苏晴猛然伸手夺过信封紧紧贴在胸口，手指因用力泛白——动作与语言完全矛盾",
+      "image_prompt": "game CG style — close up female anime hand snatching envelope and pressing it tightly against chest, fingers pale from grip, contradictory tsundere action, ears and neck bright red, golden hour lighting, romantic comedy moment, anime photorealistic, sharp focus on hand and envelope",
+      "video_prompt": "static shot, female hand grabbing envelope, pressing to chest, fingers trembling",
+      "characters": [
+        "苏晴"
+      ],
+      "dialogue": "苏晴：我、我才没同意收下！我只是……只是怕被别人看到！",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_10.png"
+    },
+    {
+      "shot_id": "S01_11",
+      "duration": 2,
+      "scene": 3,
+      "description_cn": "李然嘴角微微上扬，眼中闪过一丝笑意，静静看着苏晴的可爱反应",
+      "image_prompt": "game CG style — medium close up male anime face, lips curving into slight knowing smile, eyes filled with amusement watching female, gentle confident expression, golden hour side lighting, romantic satisfaction mood, anime photorealistic",
+      "video_prompt": "static shot, male smiling slightly, amused expression watching female",
+      "characters": [
+        "李然"
+      ],
+      "dialogue": "内心音：……果然还是这么可爱。",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_11.png"
+    },
+    {
+      "shot_id": "S01_12",
+      "duration": 2,
+      "scene": 3,
+      "description_cn": "苏晴猛地转身想跑，却一脚踩空，身体失去平衡向前倾倒",
+      "image_prompt": "game CG style — medium shot female anime character spinning to run but tripping, foot catching on nothing, body losing balance stumbling forward, comedic tsundere moment, romantic comedy scene, golden hour lighting, anime photorealistic",
+      "video_prompt": "female character spinning and tripping forward, stumbling motion, comedic timing",
+      "characters": [
+        "苏晴"
+      ],
+      "dialogue": "苏晴：你少咬文嚼字！",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_12.png"
+    },
+    {
+      "shot_id": "S01_13",
+      "duration": 2,
+      "scene": 3,
+      "description_cn": "李然一只手稳稳扶住苏晴的手臂，两人距离瞬间拉近，夕阳将两人的轮廓镀上金边",
+      "image_prompt": "game CG style — medium shot male character reaching out to steadily catch female's arm, both characters now standing very close, warm golden sunset rim lighting around their silhouettes, romantic intimacy moment, cinematic composition, anime photorealistic",
+      "video_prompt": "male catching female arm, both bodies close, romantic slow motion moment",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": "李然：小心。",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_13.png"
+    },
+    {
+      "shot_id": "S01_14",
+      "duration": 3,
+      "scene": 3,
+      "description_cn": "四目相对特写：苏晴脸红到耳根，大脑宕机，眼中可以看清李然倒映的影子",
+      "image_prompt": "game CG style — extreme close up of two characters' eyes meeting, female face completely red especially ears, deer-in-headlights overwhelmed expression, male reflection visible in female's glossy eyes, soft golden bokeh light circles in background, romantic tension at peak, anime photorealistic, masterpiece quality illustration",
+      "video_prompt": "static shot, eye contact close up, female blushing intensely, time seeming to slow",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": null,
+      "reference_image": "output/campus-confession/storyboard/frames/S01_14.png"
+    },
+    {
+      "shot_id": "S01_15",
+      "duration": 4,
+      "scene": 3,
+      "description_cn": "苏晴嘴上轻声说放手，但攥着信封的另一只手却反向死死抓住李然的袖子，一点没松开的意思",
+      "image_prompt": "game CG style — medium shot female anime character saying let go while hand holding envelope fiercely grabs and refuses to release male's sleeve, ultimate tsundere contradiction captured, blushing face turned slightly away, golden sunset romantic lighting, anime photorealistic, comedic romantic moment",
+      "video_prompt": "static shot, female clinging to male sleeve while protesting weakly, tsundere perfection",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": "苏晴（声音细如蚊蚋）：……你放手啦。",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_15.png"
+    },
+    {
+      "shot_id": "S01_16",
+      "duration": 5,
+      "scene": 3,
+      "description_cn": "夕阳西下，两人影子在跑道上拉得很长交叠在一起。远处放学铃声隐约响起，画面渐渐拉远",
+      "image_prompt": "game CG style — extremely wide cinematic shot of two anime characters standing together on school track at golden hour sunset, their long shadows stretching and overlapping on the red track surface, warm orange and purple gradient sky, distant school building silhouette, emotional romantic ending, gradually pulling back to wide view, anime photorealistic, masterpiece quality background art",
+      "video_prompt": "slow pull out, wide panoramic shot, two characters' shadows merging, sunset fade to dusk, emotional resolution",
+      "characters": [
+        "李然",
+        "苏晴"
+      ],
+      "dialogue": "音效：放学铃声渐远，钢琴BGM渐入",
+      "reference_image": "output/campus-confession/storyboard/frames/S01_16.png"
+    }
+  ]
+}
