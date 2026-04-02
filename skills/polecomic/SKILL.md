@@ -199,24 +199,35 @@ game CG style, 恋与制作人风格, anime illustration, photorealistic renderi
 
 ---
 
-## 阶段4：分镜图生成（🔗 三视图参考注入）
+## 阶段4：分镜图生成（🔗 角色+场景双参考注入）
 
 **脚本：** `scripts/call_image_api.py`
 **API：** 方舟 `doubao-seedream-5-0-260128`，size=`2K`
 
-### 核心改进：三视图作为参考图注入
+### 核心改进：多角色三视图 + 场景图同时注入
 
-**工作原理：**
-- 阶段3生成的三视图（`output/[剧名]/characters/views/CHAR_XXX_threeview.png`）
-- 阶段4生成每帧分镜图时，脚本**自动检测**该镜头中出现的角色
-- 将角色的三视图以 **base64 data URI** 方式传入方舟 `image` 参数
-- 等同于给 AI 一张"角色的长相参考"，而非仅靠文字描述
+脚本在生成分镜图前自动建立两张查找表：
 
+**角色名(中文) → CHAR_ID → 三视图路径**
+- 扫描 `output/[剧名]/characters/views/CHAR_XXX_threeview.png`
+- 从 `storyboard.json` 的 `characters` 字段按声明顺序建立 `CHAR_001/002/...` 映射
+
+**场景编号 → 场景图路径**
+- 扫描 `output/[剧名]/scenes/SCENE_XX_*.png`
+- 根据 shot 的 `scene` 字段匹配（如 `scene: 1` → `SCENE_01_playground.png`）
+
+**生成时自动注入：**
+```python
+# 每个 shot 的参考图列表：
+[
+    SCENE_01_playground.png,   # 场景图（背景/构图基准）
+    CHAR_001_threeview.png,   # 角色1三视图（外观一致性）
+    CHAR_002_threeview.png,   # 角色2三视图（如有多角色）
+]
+# → 传入方舟 API: image=[base64, base64, ...]
 ```
-分镜帧生成调用：
-  prompt: "anime style, classroom scene, ...[具体场景描述]"
-  image:  base64_data_uri(CHAR_001_threeview.png)  ← 角色外观参考
-```
+
+方舟 `image` 参数支持 `str | list[str]`，多张参考图同时传入，模型会综合参考。
 
 ### 运行命令
 
@@ -225,16 +236,26 @@ game CG style, 恋与制作人风格, anime illustration, photorealistic renderi
 python call_image_api.py characters \
     --output output/[剧名]/characters/images/
 
-# Step 2：生成分镜图（三视图自动注入）
+# Step 2：生成分镜图（自动注入角色三视图 + 场景图）
 python call_image_api.py storyboard \
     --input  output/[剧名]/storyboard.json \
     --output output/[剧名]/storyboard/frames/
 ```
 
-**自动行为：**
-- 脚本扫描 `output/[剧名]/characters/views/` 目录
-- 根据 `storyboard.json` 中每个 shot 的 `characters` 字段查找对应三视图
-- 有三视图参考时，终端显示 `[参考: CHAR_001]`，无参考时显示普通模式
+**终端输出示例：**
+```
+🔗 角色三视图（2 个）：
+   CHAR_001 → CHAR_001_threeview.png
+   CHAR_002 → CHAR_002_threeview.png
+🏞️ 场景参考图（3 个）：
+   场景1 → SCENE_01_playground.png
+   场景2 → SCENE_02_parallel_bars.png
+
+━━━ [S01_04] 苏晴抱着书本从教学楼... [参考: 场景1, 苏晴(CHAR_002)] ━━━
+   Prompt: game CG style, beautiful female anime...
+   → 请求中... (第 1/3 次) [参考×2]
+   ✅ 成功: https://...
+```
 
 脚本完成后自动将帧图路径写回 `storyboard.json` 的 `reference_image` 字段。
 
