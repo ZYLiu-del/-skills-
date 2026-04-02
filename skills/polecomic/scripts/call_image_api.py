@@ -235,11 +235,13 @@ def _build_ref_tables(sb_path: Path):
     if scenes_dir.exists():
         for sf in scenes_dir.glob("SCENE_*.png"):
             # SCENE_01_playground.png → scene_num = 1
+            # parts = ['SCENE', '01', 'playground']，取含数字的部分
             try:
                 parts = sf.stem.split("_")
-                scene_num = int(parts[0].replace("SCENE_", "").lstrip("0"))
+                num_part = next(p for p in parts if p.lstrip("0").isdigit())
+                scene_num = int(num_part.lstrip("0")) or int(num_part)
                 scene_ref_map[scene_num] = str(sf)
-            except (ValueError, IndexError):
+            except (ValueError, IndexError, StopIteration):
                 pass
 
     # ── 角色名(中文) → CHAR_ID 映射 ────────────────────
