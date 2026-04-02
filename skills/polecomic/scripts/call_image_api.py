@@ -20,7 +20,7 @@ call_image_api.py  (v6 - 基于调试版本整理)
       --output ../storyboard/frames/
 """
 
-import argparse, json, os, sys, time, requests
+import argparse, base64, json, os, sys, time, requests
 from pathlib import Path
 
 # ══════════════════════════════════════════════════════
@@ -31,7 +31,7 @@ ARK_IMAGE_MODEL = "doubao-seedream-5-0-260128"
 
 RETRY_TIMES  = 3
 RETRY_SLEEP  = 5
-IMAGE_SIZE   = "2K"   # 支持 1K / 2K / 4K，2K = 2560×1440，满足像素下限
+IMAGE_SIZE   = "2K"   # 支持 WIDTHxHEIGHT / 2k / 3k
 
 # ══════════════════════════════════════════════════════
 #  ★ 角色人设 Prompt 配置区
@@ -94,25 +94,49 @@ def startup_check():
 
 
 # ──────────────────────────────────────────────────────
-# 核心：文生图
+# 核心：文生图（支持参考图）
 # ──────────────────────────────────────────────────────
-def ark_text2img(prompt: str, size: str = IMAGE_SIZE) -> str | None:
-    """调用方舟图像生成，返回图片 URL（失败返回 None）"""
+def image_to_data_uri(image_path: str) -> str:
+    """本地图片 → base64 data URI"""
+    suffix = Path(image_path).suffix.lower().lstrip(".")
+    mime = {"png": "image/png", "jpg": "image/jpeg",
+            "jpeg": "image/jpeg", "webp": "image/webp"}.get(suffix, "image/png")
+    with open(image_path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    return f"data:{mime};base64,{b64}"
+
+
+def ark_text2img(prompt: str, size: str = IMAGE_SIZE,
+                 reference_image: str | None = None) -> str | None:
+    """调用方舟图像生成，返回图片 URL（失败返回 None）
+
+    Args:
+        prompt:           图像描述 prompt
+        size:             图像尺寸，如 "2K"
+        reference_image:  参考图本地路径（可选），用于保持角色/风格一致性
+                          会转换为 base64 data URI 传入 API
+    """
     from volcenginesdkarkruntime import Ark
     client = Ark(
         base_url="https://ark.cn-beijing.volces.com/api/v3",
         api_key=ARK_API_KEY,
     )
     for attempt in range(1, RETRY_TIMES + 1):
-        print(f"    → 请求中... (第 {attempt}/{RETRY_TIMES} 次)")
+        print(f"    → 请求中... (第 {attempt}/{RETRY_TIMES} 次)"
+              + (" [使用参考图]" if reference_image else ""))
         try:
-            resp = client.images.generate(
+            kwargs = dict(
                 model=ARK_IMAGE_MODEL,
                 prompt=prompt,
                 response_format="url",
                 size=size,
                 watermark=False,
             )
+            # 如果有参考图，传入 image 参数（base64 data URI）
+            if reference_image:
+                kwargs["image"] = image_to_data_uri(reference_image)
+
+            resp = client.images.generate(**kwargs)
             url = resp.data[0].url
             print(f"    ✅ 成功: {str(url)[:70]}...")
             return str(url)
@@ -213,6 +237,26 @@ def generate_storyboard(storyboard_json: str, output_dir: str, only_shot_id: str
     print(f"🎨 画风前缀: {style_prefix[:60]}..." if len(style_prefix) > 60 else f"🎨 画风前缀: {style_prefix or '（未设置）'}")
     print(f"📂 输出目录: {output_dir}\n")
 
+    # ── 建立角色三视图查找表 ──────────────────────────────
+    # 从 storyboard.json 同级目录向上查找 characters/views/
+    sb_parent = sb_path.parent
+    # output/[剧名]/storyboard.json → output/[剧名]/characters/views/
+    views_dir = sb_parent / "characters" / "views"
+    char_ref_map: dict[str, str] = {}   # char_id → 三视图路径
+
+    if views_dir.exists():
+        for vf in views_dir.glob("*_threeview.png"):
+            char_id = vf.stem.replace("_threeview", "")  # e.g. CHAR_001
+            char_ref_map[char_id] = str(vf)
+        if char_ref_map:
+            print(f"🔗 找到 {len(char_ref_map)} 个角色三视图参考：")
+            for cid, p in char_ref_map.items():
+                print(f"   {cid} → {Path(p).name}")
+    else:
+        print("⚠️  未找到 characters/views/ 目录，三视图参考功能未启用")
+        print("   提示：确保阶段3已生成角色三视图到 output/[剧名]/characters/views/")
+    print()
+
     modified = False
     for shot in shots:
         shot_id = shot["shot_id"]
@@ -222,10 +266,25 @@ def generate_storyboard(storyboard_json: str, output_dir: str, only_shot_id: str
             continue
 
         full_prompt = f"{style_prefix}, {raw_prompt}" if style_prefix else raw_prompt
-        print(f"━━━ [{shot_id}] {shot.get('description_cn', '')[:30]} ━━━")
+
+        # 收集该镜头中所有角色的三视图作为参考
+        shot_chars = shot.get("characters", [])
+        ref_images: list[str] = []
+        ref_names: list[str] = []
+        for char_id in shot_chars:
+            if char_id in char_ref_map:
+                ref_images.append(char_ref_map[char_id])
+                ref_names.append(char_id)
+
+        # 目前方舟 image API 的 image 参数只支持单图或全图列表
+        # 若有多个角色，取第一个角色的三视图作为主参考（后续可扩展为多图）
+        reference_image: str | None = ref_images[0] if ref_images else None
+        ref_note = f" [参考: {', '.join(ref_names)}]" if ref_names else ""
+
+        print(f"━━━ [{shot_id}] {shot.get('description_cn', '')[:30]}{ref_note} ━━━")
         print(f"  Prompt: {full_prompt[:90]}...")
 
-        url = ark_text2img(full_prompt)
+        url = ark_text2img(full_prompt, reference_image=reference_image)
         if url:
             out_path = str(Path(output_dir) / f"{shot_id}.png")
             if download_image(url, out_path):
@@ -245,6 +304,8 @@ def generate_storyboard(storyboard_json: str, output_dir: str, only_shot_id: str
     total = len(sb.get("shots", []))
     print(f"\n{'='*55}")
     print(f"✅ 分镜图生成完毕：{ready}/{total} 帧已就绪")
+    if ref_names:
+        print(f"   🔗 使用了角色三视图参考（base64 data URI 方式传入方舟 API）")
     print(f"   输出目录: {output_dir}")
     print(f"\n👀 请打开输出目录查看分镜图，确认每帧画面符合预期")
     print(f"   如有问题，用以下命令重新生成指定帧：")

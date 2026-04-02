@@ -164,21 +164,59 @@ python scripts/call_image_api.py characters \
 - 场景构图（全景）
 - 光线氛围（时间/角度）
 
+### 3F. ⚠️ 强制审查暂停（不可跳过）
+
+**三视图和场景参考图生成完毕后，必须：**
+1. 打包文件发送给用户（飞书/压缩包等形式）
+2. **强制暂停，等待用户确认**
+3. 用户确认角色外观一致性、场景氛围无误后，方可进入阶段4
+4. 禁止在用户确认前直接生成分镜帧
+
+**三视图标准提示词模板：**
+```
+[风格关键词] character turnaround sheet, front view, side view, back view.
+Same character, same outfit, consistent proportions.
+Three separate poses arranged neatly on a clean white background.
+Standing pose with arms relaxed at sides.
+Professional concept art, high resolution, symmetrical layout, uniform lighting.
+Character description: [角色外貌服装细节]
+Negative prompt: deformed limbs, extra limbs, distorted perspective, text, watermark, different hairstyles, different clothes, multiple characters merged, blurry, asymmetric layout
+```
+
+**推荐风格（恋与制作人CG风）：**
+```
+game CG style, 恋与制作人风格, anime illustration, photorealistic rendering, cel shading
+```
+
 **⏸ 检查点（阶段3最终检查点）：**
 1. ✅ 角色三视图已完成（正面/侧面/背面）
 2. ✅ 场景参考图已完成
 3. ✅ CHARACTER_PROMPTS 已更新
 4. ✅ 展示所有人设卡 + 三视图 + 画风设定
-5. ✅ 确认 Prompt 准确描述了目标形象
+5. ✅ **文件已发送用户，等待确认中**
 
 **确认后方可进入阶段4（开始消耗 API 额度）。**
 
 ---
 
-## 阶段4：分镜图生成
+## 阶段4：分镜图生成（🔗 三视图参考注入）
 
 **脚本：** `scripts/call_image_api.py`
 **API：** 方舟 `doubao-seedream-5-0-260128`，size=`2K`
+
+### 核心改进：三视图作为参考图注入
+
+**工作原理：**
+- 阶段3生成的三视图（`output/[剧名]/characters/views/CHAR_XXX_threeview.png`）
+- 阶段4生成每帧分镜图时，脚本**自动检测**该镜头中出现的角色
+- 将角色的三视图以 **base64 data URI** 方式传入方舟 `image` 参数
+- 等同于给 AI 一张"角色的长相参考"，而非仅靠文字描述
+
+```
+分镜帧生成调用：
+  prompt: "anime style, classroom scene, ...[具体场景描述]"
+  image:  base64_data_uri(CHAR_001_threeview.png)  ← 角色外观参考
+```
 
 ### 运行命令
 
@@ -187,16 +225,21 @@ python scripts/call_image_api.py characters \
 python call_image_api.py characters \
     --output output/[剧名]/characters/images/
 
-# Step 2：生成分镜图（读取 storyboard.json 的 art_style_prefix + image_prompt）
+# Step 2：生成分镜图（三视图自动注入）
 python call_image_api.py storyboard \
     --input  output/[剧名]/storyboard.json \
     --output output/[剧名]/storyboard/frames/
 ```
 
+**自动行为：**
+- 脚本扫描 `output/[剧名]/characters/views/` 目录
+- 根据 `storyboard.json` 中每个 shot 的 `characters` 字段查找对应三视图
+- 有三视图参考时，终端显示 `[参考: CHAR_001]`，无参考时显示普通模式
+
 脚本完成后自动将帧图路径写回 `storyboard.json` 的 `reference_image` 字段。
 
 **⏸ 检查点**：引导用户打开 `storyboard/frames/` 查看图像，重点检查：
-1. 角色外貌是否符合人设
+1. 角色外貌是否符合人设（三视图对照）
 2. 场景氛围/构图是否正确
 3. 记录需要重生成的 shot_id（可单独重跑）
 
