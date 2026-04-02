@@ -140,12 +140,33 @@ CHARACTER_PROMPTS = {
 
 ### 3D. 生成角色三视图（必须完成，不可跳过）
 
-**目的：** 建立角色外观基准图，确保整部片角色外观一致。
+**⚠️ 多角色一致性原则：必须按顺序生成，绝不能分开独立生成！**
 
+**目的：** 建立角色外观基准图，确保整部片所有角色画风一致。
+
+**标准流程（多角色）：**
+
+**Step 1：** 先生成基准角色的三视图（通常选男生或第一个角色）
 ```bash
-python scripts/call_image_api.py characters \
-    --output output/[剧名]/characters/images/
+python scripts/generate_threeview.py \
+    --char CHAR_001 \
+    --prompt "男生外貌服装描述..." \
+    --output output/[剧名]/characters/views/
 ```
+
+**Step 2：** 以 Step 1 的三视图作为风格参考，生成第二个角色
+```python
+# 在 call_image_api.py 或单独脚本中：
+resp = client.images.generate(
+    model="doubao-seedream-5-0-260128",
+    prompt="三视图模板 prompt + 第二个角色的外貌描述",
+    image=base64_data_uri("output/[剧名]/characters/views/CHAR_001_threeview.png"),
+    ...
+)
+```
+> 注入参考图后，AI 会以第一个角色的画风为基准生成第二个角色，确保两者光影/质感完全一致
+
+**Step 3：** 重复 Step 2，依次生成后续所有角色（三视图文件名：`CHAR_XXX_threeview.png`）
 
 **三视图内容（每角色需生成）：**
 - ✅ 正面全身像（front view）— 用于分镜帧角色描述的基准
